@@ -24,7 +24,7 @@ function CompletedCourses() {
     const isCompleted = (courseId) => {
         const lessons = progress[courseId] || [];
         const withExercises = lessons.filter(l => l.status !== "NO_EXERCISES");
-        if (withExercises.length === 0) return false;
+        if (withExercises.length === 0) return true;
         return withExercises.every(l => l.status === "DONE");
     };
 

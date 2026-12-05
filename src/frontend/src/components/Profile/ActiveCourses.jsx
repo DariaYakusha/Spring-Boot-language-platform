@@ -34,7 +34,9 @@ function ActiveCourses() {
         const lessons = progress[courseId] || [];
         const withExercises = lessons.filter(l => l.status !== "NO_EXERCISES");
         if (withExercises.length === 0) return 0;
-        const done = withExercises.filter(l => l.status === "DONE").length;
+        const done = withExercises.filter(l =>
+            l.status === "DONE" || l.status === "IN_PROGRESS"
+        ).length;
         return Math.round((done / withExercises.length) * 100);
     };
 

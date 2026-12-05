@@ -40,6 +40,7 @@ function ProgressPage() {
     }
     if (loading) return <div style={{padding: "40px"}}>Завантаження...</div>;
 
+
     const getStatusIcon = (status) => {
         if (status === "DONE") return "✅";
         if (status === "IN_PROGRESS") return "🔄";
@@ -61,7 +62,6 @@ function ProgressPage() {
         return "#8a6f63";
     };
 
-
     return (
         <div className="progress-container">
 
@@ -80,8 +80,11 @@ function ProgressPage() {
                 {enrolledCourses.map(course => {
                     const lessons = progress[course.id] || [];
 
-                    const done = lessons.filter(l => l.status === "DONE").length;
-                    const total = lessons.filter(l => l.status !== "NO_EXERCISES").length;
+                    const done = lessons.filter(l =>
+                        l.status === "DONE" ||
+                        l.status === "NO_EXERCISES"
+                    ).length;
+                    const total = lessons.length;
                     const percent = total > 0 ? Math.round((done / total) * 100) : 0;
 
                     return (

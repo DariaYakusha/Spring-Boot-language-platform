@@ -29,9 +29,6 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
     int countByCourse(Course course);
 
 
-
-
-    // EnrollmentRepository
     @Modifying
     @Transactional
     @Query(value = "DELETE FROM enrollment WHERE course_id = :courseId", nativeQuery = true)

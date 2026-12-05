@@ -26,7 +26,6 @@ public class AuthController {
     // регистрация
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody User user) {
-
         String result = userService.register(
                 user.getUsername(),
                 user.getPassword(),
@@ -90,7 +89,7 @@ public class AuthController {
         Cookie cookie = new Cookie("user", null);
         cookie.setHttpOnly(true);
         cookie.setPath("/");
-        cookie.setMaxAge(0); // удаляем куку
+        cookie.setMaxAge(0);
         response.addCookie(cookie);
         return ResponseEntity.ok("Logged out");
     }

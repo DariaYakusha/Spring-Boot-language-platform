@@ -18,7 +18,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     int countByTeacher(User teacher);
 
 
-    // для удаления курса (препод только свои)
+    // для удаления курса
     @Modifying
     @Transactional
     @Query(value = "DELETE FROM enrollment WHERE course_id = :id", nativeQuery = true)

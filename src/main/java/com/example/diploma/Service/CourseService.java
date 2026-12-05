@@ -139,23 +139,13 @@ public class CourseService {
         exerciseResultRepository.deleteByCourseId(courseId);    // exercise_result
         courseRepository.deleteUserProgressByCourseId(courseId);
         courseRepository.deleteCourseRatingByCourseId(courseId);
-        exerciseRepository.deleteExercisesByCourseId(courseId); // exercise 
+        exerciseRepository.deleteExercisesByCourseId(courseId); // exercise
         lessonRepository.deleteByCourseId(courseId);
         enrollmentRepository.deleteByCourseId(courseId);
         courseRepository.deleteCourseById(courseId);
 
         return "OK";
     }
-
-
-
-
-
-
-
-
-
-
 
 
 
